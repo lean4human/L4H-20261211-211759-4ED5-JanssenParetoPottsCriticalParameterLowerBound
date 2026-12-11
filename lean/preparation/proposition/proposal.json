@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of real parameters \\(\\tau\\ge 5\\) and \\(q>2\\), does the unique positive zero \\(t_c\\) of the Pareto criticality function \\(K\\) satisfy",
+      "id": "real-parameters",
+      "lean_fragment": "∀ (tau q : ℝ), 5 ≤ tau → 2 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The external field is zero. Let \\(W\\) be the vertex weight with density\n\n\\[\nf_\\tau(w)=(\\tau-1)w^{-\\tau}\\mathbf{1}_{[1,\\infty)}(w) \\qquad (w\\ge 0).\n\\]",
+      "id": "zero-field-pareto-density",
+      "lean_fragment": "let supportVolume := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ici 1)\n    let paretoDensityOnSupport (w : ℝ) : ℝ := (tau - 1) * Real.rpow w (-tau)\n    let meanWeight : ℝ :=\n      MeasureTheory.integral supportVolume (fun w => w * paretoDensityOnSupport w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nF_0(t)=\\frac{\\mathbb{E}\\!\\left[W\\frac{e^{tW}-1}{e^{tW}+q-1}\\right]}{\\mathbb{E}[W]}.\n\\]",
+      "id": "size-biased-order-parameter",
+      "lean_fragment": "let F0 (t : ℝ) : ℝ :=\n      (MeasureTheory.integral supportVolume (fun w =>\n        w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) *\n          paretoDensityOnSupport w)) / meanWeight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nK(t)=\\frac{\\mathbb{E}\\!\\left[\\log\\!\\left(\\frac{e^{tW}+q-1}{q}\\right)\\right]}{\\mathbb{E}[W]}-\\frac{q-1}{2q}\\,tF_0(t)-\\frac{t}{q}.\n\\]",
+      "id": "criticality-function",
+      "lean_fragment": "let K (t : ℝ) : ℝ :=\n      (MeasureTheory.integral supportVolume (fun w =>\n        Real.log ((Real.exp (t * w) + q - 1) / q) * paretoDensityOnSupport w)) / meanWeight -\n        (q - 1) / (2 * q) * t * F0 t - t / q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For these parameters, \\(K\\) has a unique positive zero.",
+      "id": "unique-positive-root",
+      "lean_fragment": "∀ t_c : ℝ, 0 < t_c → K t_c = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nt_c>2\\frac{\\tau-5}{\\tau-4}\\log(q-1)\\,?\n\\]",
+      "id": "strict-lower-bound",
+      "lean_fragment": "2 * ((tau - 5) / (tau - 4)) * Real.log (q - 1) < t_c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9581386e6226bbce494ecb2f459c7b318285e73",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the strict lower bound uniformly over the allowed real parameters. It includes the endpoint at Pareto exponent five, where the estimate reduces to positivity of the root.",
+      "credit": "A. J. E. M. Janssen states the Pareto lower bound in Section Six of the third arXiv version and repeats its range in Appendix B.",
+      "motivation": "The positive root determines the critical inverse temperature of the annealed Potts model. Janssen asks for an explicit strict lower estimate across the stated Pareto family.",
+      "statement": "For every pair of real parameters \\(\\tau\\ge 5\\) and \\(q>2\\), does the unique positive zero \\(t_c\\) of the Pareto criticality function \\(K\\) satisfy\n\n\\[\nt_c>2\\frac{\\tau-5}{\\tau-4}\\log(q-1)\\,?\n\\]",
+      "title": "Janssen’s lower bound for the annealed Potts critical parameter with Pareto weights"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖所述范围内的所有实参数，并保留帕累托指数等于五的端点，此时严格下界化为正零点的正性。",
+      "credit": "A. J. E. M. Janssen 在 arXiv 第三版第六节提出帕累托族的下界猜想，并在附录 B 重申参数范围。",
+      "motivation": "临界性函数的正零点决定退火 Potts 模型的临界逆温度。扬森希望在所述帕累托参数范围内给出显式严格下界。",
+      "statement": "对于每一对实参数 \\(\\tau\\ge 5\\) 和 \\(q>2\\)，帕累托权重情形的临界性函数 \\(K\\) 的唯一正零点 \\(t_c\\) 是否满足\n\n\\[\nt_c>2\\frac{\\tau-5}{\\tau-4}\\log(q-1)\\,?\n\\]",
+      "title": "扬森的帕累托权重退火 Potts 模型临界参数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211759-4ED5-JanssenParetoPottsCriticalParameterLowerBound",
+  "review_scope": {
+    "boundary_cases": "At exponent five the proposed lower bound is zero and the positive-root premise gives the strict bound. The Potts parameter excludes two. The exponent bound keeps the denominator at least one.",
+    "correspondence": {
+      "conclusion": "The positive zero strictly exceeds twice the ratio of the exponent minus five to the exponent minus four times the natural logarithm of the Potts parameter minus one.",
+      "correspondence": "The proposition tests every positive zero. The cited Pareto results supply existence and uniqueness across the stated parameter range, so each such test refers to the critical root used by the paper.",
+      "definitions": "The target uses the Pareto density of Equation Seventeen, the size-biased order parameter of Equation One, and the zero-field criticality function of Equation Six. Each expectation is the integral against the same density.",
+      "hypotheses": "Both model parameters are real. The Pareto exponent is at least five and the Potts parameter exceeds two. The test value must be a positive zero of the criticality function.",
+      "reviewer": "site-review-Pas0PZ0oaDjekDq9X3d5_MTqTSNE487UPv6LuGCX2Co",
+      "scope": "The exact scope of Equation Eighty-five and its conditional restatement in Appendix B governs the target. Equation Eighty-six concerns a distinct general-density proposal.",
+      "source_statement": "Janssen poses the strict Pareto lower bound in Equation Eighty-five on page seventeen of the third version. Appendix B repeats the same parameter range on page forty-one."
+    },
+    "dependencies": "The target imports Mathlib for the real functions and Lebesgue integral. The source supplies the Pareto curvature and positive-root facts used to identify the target with the conjecture.",
+    "domains": "The model parameters and critical variable are real. The density is integrated over the closed half-line from one against Lebesgue measure. The functions are evaluated at a positive real test value.",
+    "nonvacuity": "The admissible Pareto density has unit mass and finite positive mean. The source supplies a unique positive zero for this family, and the target explicitly excludes the zero at the origin.",
+    "preparer": "site-publication-d9581386e6226bbce494ecb2f459c7b318285e73",
+    "reviewer": "site-review-Pas0PZ0oaDjekDq9X3d5_MTqTSNE487UPv6LuGCX2Co",
+    "source_sha256": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c",
+    "target_digest": "432784179a76503f9a8f054fc1ebc28613e99e4aa4e757fbfa295827841606b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. J. E. M. Janssen"
+    ],
+    "locator": "Section Six, page seventeen, Equation Eighty-five. Appendix B, page forty-one, repeats the conjecture's parameter range.",
+    "path": "README.md",
+    "prior_credit": "A. J. E. M. Janssen proposed this strict lower bound for the Pareto family in Section Six of the cited paper.",
+    "revision": "d9581386e6226bbce494ecb2f459c7b318285e73",
+    "sha256": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c"
+  },
+  "source_digest": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c",
+  "sources": {
+    "README.md": {
+      "sha256": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (tau q : ℝ), 5 ≤ tau → 2 < q →\n    let supportVolume := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ici 1)\n    let paretoDensityOnSupport (w : ℝ) : ℝ := (tau - 1) * Real.rpow w (-tau)\n    let meanWeight : ℝ :=\n      MeasureTheory.integral supportVolume (fun w => w * paretoDensityOnSupport w)\n    let F0 (t : ℝ) : ℝ :=\n      (MeasureTheory.integral supportVolume (fun w =>\n        w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) *\n          paretoDensityOnSupport w)) / meanWeight\n    let K (t : ℝ) : ℝ :=\n      (MeasureTheory.integral supportVolume (fun w =>\n        Real.log ((Real.exp (t * w) + q - 1) / q) * paretoDensityOnSupport w)) / meanWeight -\n        (q - 1) / (2 * q) * t * F0 t - t / q\n    ∀ t_c : ℝ, 0 < t_c → K t_c = 0 →\n      2 * ((tau - 5) / (tau - 4)) * Real.log (q - 1) < t_c\n",
+    "state": "preparing",
+    "target_digest": "432784179a76503f9a8f054fc1ebc28613e99e4aa4e757fbfa295827841606b3"
+  },
+  "target_id": "proposition"
+}
