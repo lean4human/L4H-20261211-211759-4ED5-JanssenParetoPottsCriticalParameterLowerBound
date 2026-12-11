@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211759-4ED5-JanssenParetoPottsCriticalParameterLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of real parameters \\(\\tau\\ge 5\\) and \\(q>2\\), does the unique positive zero \\(t_c\\) of the Pareto criticality function \\(K\\) satisfy\n\n\\[\nt_c>2\\frac{\\tau-5}{\\tau-4}\\log(q-1)\\,?\n\\]",
+          "title": "Janssen’s lower bound for the annealed Potts critical parameter with Pareto weights",
+          "value": "The conjectured lower bound would give an explicit estimate from below for the critical parameter of the annealed Potts model throughout the stated Pareto parameter range."
+        },
+        "zh": {
+          "statement": "对于每一对实参数 \\(\\tau\\ge 5\\) 和 \\(q>2\\)，帕累托权重情形的临界性函数 \\(K\\) 的唯一正零点 \\(t_c\\) 是否满足\n\n\\[\nt_c>2\\frac{\\tau-5}{\\tau-4}\\log(q-1)\\,?\n\\]",
+          "title": "扬森的帕累托权重退火 Potts 模型临界参数下界猜想",
+          "value": "若猜想成立，便可在所述帕累托参数范围内对退火 Potts 模型的临界参数给出显式下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. J. E. M. Janssen"
+        ],
+        "locator": "Section Six, page seventeen, Equation Eighty-five. Appendix B, page forty-one, repeats the conjecture's parameter range.",
+        "path": "README.md",
+        "prior_credit": "A. J. E. M. Janssen proposed this strict lower bound for the Pareto family in Section Six of the cited paper.",
+        "revision": "d9581386e6226bbce494ecb2f459c7b318285e73",
+        "sha256": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c"
+      },
+      "state": "preparing",
+      "target_digest": "432784179a76503f9a8f054fc1ebc28613e99e4aa4e757fbfa295827841606b3"
+    }
+  }
 }
