@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent five is included and makes the lower bound zero. The threshold two for the Potts parameter is excluded by a strict hypothesis.",
+      "clause": "real-parameters",
+      "conclusion": "For each allowed pair, the claim compares the positive critical root against the bound with the coefficient determined by that pair.",
+      "definitions": "The first real parameter is the exponent of the Pareto density of Equation Seventeen. The second is the Potts parameter in Equations One and Six.",
+      "dependencies": "Janssen states the bounds on the parameters in Section Six and confirms them in Appendix B.",
+      "hypotheses": "Lean admits all exponents at least five and all Potts parameters strictly greater than two, precisely the range stated with Equation Eighty-five.",
+      "nonvacuity": "The stated parameter range is nonempty. The source supplies a positive critical root for each admissible Pareto distribution and Potts parameter.",
+      "quantifiers": "Equation Eighty-five ranges over every allowed pair of real parameters. The first page explicitly allows real exponents and real Potts parameters.",
+      "scope_and_credit": "The displayed conjecture and its restatement use exponent at least five. The overview near Equation Thirty-two prints a broader range and the quotient is singular at four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support includes one and extends without an upper endpoint. The exponent-five law has finite first and second moments even though its fourth moment diverges.",
+      "clause": "zero-field-pareto-density",
+      "conclusion": "The density determines the law of every expectation, and meanWeight is the integral of the weight against that law.",
+      "definitions": "Lean restricts Lebesgue measure to weights at least one and multiplies each integrand by the exponent minus one times the weight to the negative exponent.",
+      "dependencies": "Equation Seventeen specifies the density, and Equations One and Six use the zero-field setting stated in Section One.",
+      "hypotheses": "The field is fixed at zero through the displayed definitions. The exponent bound ensures a normalized Pareto law with a finite first and second moment.",
+      "nonvacuity": "The density is positive on the support and integrates to one. Its first moment is strictly positive and finite, so both normalizations are well defined.",
+      "quantifiers": "The same Pareto density is specified for each admissible exponent and is used for every value of the Potts parameter and critical variable.",
+      "scope_and_credit": "Janssen specializes the model to the Pareto family in Section Two. The general-density extension in Section Six has its own moment conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero argument the exponential quotient has zero numerator and positive denominator. The target evaluates the function at positive roots.",
+      "clause": "size-biased-order-parameter",
+      "conclusion": "The integral expression gives the order parameter in Equation One, which enters the criticality function with the same time argument.",
+      "definitions": "The numerator integrates the weight times the stated exponential quotient against the Pareto density. Division by the mean implements the size-biased expectation.",
+      "dependencies": "This definition uses the restricted Lebesgue measure, the Pareto density and the mean weight. The criticality function uses its output.",
+      "hypotheses": "On the indicated support the exponential denominator is positive for the admitted Potts parameters. The first moment is finite and positive.",
+      "nonvacuity": "At every nonnegative argument the exponential quotient lies between zero and one. The finite first moment therefore bounds the numerator integral.",
+      "quantifiers": "Equation One defines the function for each nonnegative real argument. The allowed model parameters remain fixed when the function is evaluated.",
+      "scope_and_credit": "This is Janssen’s order parameter in Section One, specialized by the weight law in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the logarithm vanishes and both correction terms are zero. The root clause restricts attention to strictly positive time.",
+      "clause": "criticality-function",
+      "conclusion": "The integral gives the criticality function whose positive zero is the critical parameter in the conjectured inequality.",
+      "definitions": "The first term is the expected natural logarithm of the stated ratio, divided by mean weight. The next two terms subtract the same corrections as Equation Six.",
+      "dependencies": "The formula comes from eliminating the stationarity parameter in Equation Five using Equation Three. Its Lean expression uses the earlier order parameter.",
+      "hypotheses": "The zero-field identity is used with the same Pareto law and mean as the order parameter. The ratio inside the logarithm is positive.",
+      "nonvacuity": "For nonnegative time the logarithm lies between zero and time times the weight. The finite mean thus gives a well-defined logarithmic expectation.",
+      "quantifiers": "Equation Six defines the criticality function at each nonnegative real argument for the fixed weight law and Potts parameter.",
+      "scope_and_credit": "Janssen’s Equation Six defines the zero-field function. The bound is for its root as stated in Equation Eighty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is also a zero of the criticality function. The strict positivity premise excludes the origin, including at the exponent-five endpoint.",
+      "clause": "unique-positive-root",
+      "conclusion": "With the unique positive zero supplied by the source, the implication for any qualifying test value is precisely the assertion about the critical parameter.",
+      "definitions": "The test value is a zero of the criticality function formed from the prescribed Pareto law and the zero-field order parameter.",
+      "dependencies": "The correspondence uses Section One’s positive-root characterization and Section Two’s Pareto curvature statement for the admitted real parameters.",
+      "hypotheses": "For the stated family the source gives the curvature condition and the resulting existence and uniqueness of the positive zero. The Lean premise singles out values with both required properties.",
+      "nonvacuity": "Pages two and three explain existence and uniqueness under the curvature condition. Page five gives that condition for the Pareto family throughout the target range.",
+      "quantifiers": "Lean quantifies over every real test value. It imposes both strict positivity and the zero equation, so the universal implication tests the source’s unique critical root.",
+      "scope_and_credit": "Janssen uses the positive root of the function itself in Equation Eighty-five. The distinct derivative roots are treated elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent five the coefficient vanishes and the inequality follows from root positivity. The strict inequality and the excluded Potts threshold are both preserved.",
+      "clause": "strict-lower-bound",
+      "conclusion": "Lean places the proposed lower bound on the left of a strict less-than sign. The displayed statement places the positive zero on the left of a strict greater-than sign.",
+      "definitions": "The numerical expression multiplies twice the ratio of exponent minus five to exponent minus four by the natural logarithm of the Potts parameter minus one.",
+      "dependencies": "The inequality depends on the positive root and the two model parameters. The large-parameter estimates in the source cover only a partial range.",
+      "hypotheses": "The denominator exceeds or equals one and the logarithm argument exceeds one on the stated parameter range. The compared root is strictly positive.",
+      "nonvacuity": "The source identifies a positive zero throughout the permitted range, and the denominator and logarithm are defined there.",
+      "quantifiers": "The comparison is asserted for each real parameter pair in range, at every positive zero of the corresponding criticality function.",
+      "scope_and_credit": "The exact lower bound is Janssen’s Equation Eighty-five. The neighboring general-density conjecture uses moment ratios and has a different domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd766058d15bff87e250ddce7f5e7d4f0e9d20117f800e28e3556b5312214d71",
+  "repository": "lean4human/L4H-20261211-211759-4ED5-JanssenParetoPottsCriticalParameterLowerBound",
+  "reviewer_operation": "site-review-Pas0PZ0oaDjekDq9X3d5_MTqTSNE487UPv6LuGCX2Co",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the real parameter range, the zero-field Pareto law, the two defining functions, the positive-root restriction and the strict conclusion. Every clause is anchored to the frozen manuscript and Lean target. Equations One, Six and Seventeen supply the definitions, and the stated Pareto curvature property makes the positive-root formulation equivalent on the admitted domain. Equation Eighty-five states the full conjecture, including exponent five, and Appendix B confirms the same range. The general moment inequalities in Equation Eighty-six have separate scopes.",
+  "source_digest": "e196cf464f9ff15f77252dddedfe28527c0724325cfda6f63d9d698c976bba7c",
+  "target_id": "proposition"
+}
